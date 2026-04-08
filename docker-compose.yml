@@ -1,0 +1,37 @@
+version: "3.8"
+services:
+  ubuntu:
+    build: .
+    container_name: container1
+    ports:
+      - "8080:80"
+    volumes:
+      - my-vol1:/kapil
+
+    networks:
+      - mynet
+    stdin_open: true
+    tty: true
+
+  nginx:
+    build:
+     context: .
+     dockerfile: MyDockerfile
+    container_name: container2
+    ports:
+      - "80:80"
+    volumes:
+      - my-vol1:/usr/share/nginx/html/new
+    networks:
+      - mynet 
+     
+
+
+networks:
+  mynet:
+    external: true
+    name: my_first_network
+
+volumes:
+  my-vol1:
+    external: true

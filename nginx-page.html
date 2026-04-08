@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Uttarakhand - Land of Gods & Nature | Devbhoomi</title>
+  <!-- Google Fonts & simple CSS reset -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #fefaf5;
+      color: #1e2a2f;
+      line-height: 1.5;
+      scroll-behavior: smooth;
+    }
+
+    /* container utility */
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* header / hero */
+    .hero {
+      background: linear-gradient(135deg, #0b3b2f 0%, #1a5f4b 100%);
+      color: white;
+      padding: 80px 0 100px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "🏔️";
+      font-size: 260px;
+      opacity: 0.08;
+      position: absolute;
+      bottom: -40px;
+      right: -20px;
+      pointer-events: none;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 3.4rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      margin-bottom: 20px;
+    }
+
+    .hero .tagline {
+      font-size: 1.25rem;
+      opacity: 0.9;
+      max-width: 650px;
+      margin-bottom: 32px;
+      border-left: 3px solid #f4c542;
+      padding-left: 20px;
+    }
+
+    .hero .badge {
+      background: rgba(255,255,240,0.2);
+      backdrop-filter: blur(4px);
+      display: inline-block;
+      padding: 8px 18px;
+      border-radius: 40px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      margin-bottom: 24px;
+    }
+
+    /* section headings */
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+      color: #1e4a3b;
+      position: relative;
+      display: inline-block;
+    }
+    .section-title:after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 0;
+      width: 60px;
+      height: 3px;
+      background: #f4b942;
+      border-radius: 4px;
+    }
+    .section-sub {
+      color: #5a6e5c;
+      margin-bottom: 48px;
+      font-size: 1rem;
+      max-width: 720px;
+    }
+
+    /* card grid */
+    .grid-2, .grid-3, .grid-4 {
+      display: grid;
+      gap: 30px;
+      margin: 48px 0 64px;
+    }
+    .grid-2 { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+    .grid-4 { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+
+    .card {
+      background: white;
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.05);
+      transition: all 0.25s ease;
+      border: 1px solid #f0e4d0;
+    }
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 22px 36px rgba(0, 0, 0, 0.1);
+    }
+    .card-img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      background: #d9cfb0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3.5rem;
+      background: #f1ede4;
+    }
+    .card-content {
+      padding: 20px 20px 24px;
+    }
+    .card h3 {
+      font-size: 1.55rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+      font-family: 'Playfair Display', serif;
+      color: #2c5a4b;
+    }
+    .card p {
+      color: #3d4e46;
+      font-size: 0.95rem;
+    }
+
+    /* culture highlight */
+    .culture-block {
+      background: #fef2e0;
+      border-radius: 48px;
+      padding: 48px 40px;
+      margin: 40px 0 60px;
+      text-align: center;
+    }
+    .culture-icons {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 36px;
+      margin-top: 32px;
+    }
+    .culture-item {
+      text-align: center;
+      min-width: 110px;
+    }
+    .culture-icon {
+      font-size: 3rem;
+      background: white;
+      width: 80px;
+      height: 80px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 60px;
+      margin: 0 auto 12px;
+      box-shadow: 0 6px 12px rgba(0,0,0,0.05);
+    }
+    .culture-item h4 {
+      font-weight: 600;
+      margin-bottom: 5px;
+    }
+
+    /* footer */
+    .footer {
+      background: #112e26;
+      color: #cfdec8;
+      padding: 48px 0 32px;
+      margin-top: 60px;
+      text-align: center;
+    }
+    .btn {
+      background: #f4b942;
+      border: none;
+      color: #1e3a2f;
+      padding: 10px 26px;
+      border-radius: 40px;
+      font-weight: 600;
+      display: inline-block;
+      text-decoration: none;
+      transition: 0.2s;
+    }
+    .btn:hover {
+      background: #e5a52e;
+      transform: scale(1.02);
+    }
+    @media (max-width: 680px) {
+      .hero h1 { font-size: 2.5rem; }
+      .section-title { font-size: 1.9rem; }
+      .culture-block { padding: 32px 20px; }
+    }
+  </style>
+</head>
+<body>
+  <section class="hero">
+    <div class="container">
+      <div class="badge">✨ देवभूमि · Devbhoomi ✨</div>
+      <h1>Uttarakhand<br>Where gods & nature dance</h1>
+      <div class="tagline">
+        Snow-crowned peaks · sacred rivers · ancient temples · vibrant folk traditions
+      </div>
+      <a href="#explore" class="btn" style="background: white; color:#1e4a3b;">Explore the wonders →</a>
+    </div>
+  </section>
+
+  <main id="explore">
+    <div class="container">
+      <!-- MOUNTAINS section -->
+      <div style="margin-top: 60px;">
+        <span class="section-title">⛰️ Majestic Mountains</span>
+        <p class="section-sub">The Himalayas embrace Uttarakhand with legendary peaks, meadows, and trekking routes that whisper adventure.</p>
+        <div class="grid-3">
+          <div class="card">
+            <div class="card-img">🏔️❄️</div>
+            <div class="card-content">
+              <h3>Nanda Devi</h3>
+              <p>India's second-highest peak (7,816 m). Part of Nanda Devi National Park, a UNESCO World Heritage Site. The goddess peak.</p>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-img">🗻🏞️</div>
+            <div class="card-content">
+              <h3>Kedarnath Peak</h3>
+              <p>Towering above the famous temple, this peak is part of the Garhwal Himalayas. Stunning panorama of glaciers.</p>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-img">🏔️🌲</div>
+            <div class="card-content">
+              <h3>Panchachuli</h3>
+              <p>Five snow-clad peaks resembling a 'panch' (five) chulha (cooking hearths) — a mythical and scenic wonder in Kumaon.</p>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-img">⛰️🌸</div>
+            <div class="card-content">
+              <h3>Valley of Flowers</h3>
+              <p>Not a single peak but a high-altitude Himalayan valley with endemic flora, backed by massive mountain walls.</p>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-img">🧗‍♂️🏔️</div>
+            <div class="card-content">
+              <h3>Trishul</h3>
+              <p>Distinctive triple-peaked massif. One of the most technical climbs and a stunning icon of the Kumaon region.</p>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-img">❄️🌄</div>
+            <div class="card-content">
+              <h3>Bandarpunch</h3>
+              <p>Massive peak in western Garhwal, known for its dramatic shape and the legendary 'monkey's tail' glacier.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIVERS section -->
+      <div style="margin-top: 30px;">
+        <span class="section-title">🌊 Sacred & Lifeline Rivers</span>
+        <p class="section-sub">Originating from glaciers and springs, these rivers nourish the land and spirit of Uttarakhand.</p>
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-img">💧🚣</div>
+            <div class="card-content">
+              <h3>Ganga (Bhagirathi)</h3>
+              <p>Originates from Gangotri Glacier. Flows through Gangotri, Devprayag (where Alaknanda meets), and becomes the Ganges.</p>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-img">🏞️🕉️</div>
+            <div class="card-content">
+              <h3>Yamuna</h3>
+              <p>Rises from Yamunotri Glacier. Flows through the picturesque Yamuna valley, second most sacred river of India.</p>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-img">⛰️💦</div>
+            <div class="card-content">
+              <h3>Alaknanda</h3>
+              <p>One of the main tributaries of Ganga. Confluence at Vishnuprayag, Karnaprayag, Rudraprayag – legendary spots.</p>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-img">🌊🏔️</div>
+            <div class="card-content">
+              <h3>Mandakini</h3>
+              <p>Flows from Kedarnath, meets Alaknanda at Rudraprayag. Lined with forests and ancient hermitages.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TEMPLES section -->
+      <div style="margin-top: 30px;">
+        <span class="section-title">🛕 Divine Temples & Pilgrimage</span>
+        <p class="section-sub">Uttarakhand is called "Land of Gods" — home to Char Dham, ancient Jyotirlingas, and Shakti Peethas.</p>
+        <div class="grid-3">
+          <div class="card">
+            <div class="card-img">🔱🕉️</div>
+            <div class="card-content">
+              <h3>Kedarnath</h3>
+              <p>One of the 12 Jyotirlingas, set against dramatic Himalayan peaks. Lord Shiva's ancient temple, a timeless marvel.</p>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-img">🙏🚩</div>
+            <div class="card-content">
+              <h3>Badrinath</h3>
+              <p>Sacred Vishnu temple on the banks of Alaknanda. Part of Char Dham, surrounded by Nar and Narayan mountains.</p>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-img">🏔️🌊</div>
+            <div class="card-content">
+              <h3>Gangotri & Yamunotri</h3>
+              <p>Source temples of Ganga and Yamuna. High-altitude shrines nestled in Garhwal Himalayas.</p>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-img">🌸🪔</div>
+            <div class="card-content">
+              <h3>Haridwar & Rishikesh</h3>
+              <p>Gateway to gods. Har Ki Pauri Ganga Aarti, Beatles Ashram, and yoga capital of the world.</p>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-img">🗿🐍</div>
+            <div class="card-content">
+              <h3>Jageshwar Dham</h3>
+              <p>Cluster of 124 ancient stone temples dedicated to Lord Shiva, amidst deodar forests in Kumaon.</p>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-img">🕯️🌙</div>
+            <div class="card-content">
+              <h3>Bageshwar & Baijnath</h3>
+              <p>Picturesque temple towns with intricate Kath-Kuni architecture and deep mythological roots.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CULTURE section - vibrant -->
+      <div class="culture-block">
+        <span class="section-title" style="color:#4f2e1a;">🎭 Vibrant Culture & Traditions</span>
+        <p style="max-width: 700px; margin: 16px auto 0; color: #4f3a28;">Folk music, dance, fairs, handcrafts — the soul of Uttarakhand reflects in every celebration.</p>
+        <div class="culture-icons">
+          <div class="culture-item">
+            <div class="culture-icon">🥁🎶</div>
+            <h4>Folk Music</h4>
+            <p style="font-size:0.85rem;">Mandan, Khuded, Thaliya — songs of hills, love & bravery</p>
+          </div>
+          <div class="culture-item">
+            <div class="culture-icon">💃🕺</div>
+            <h4>Langvir Nritya</h4>
+            <p style="font-size:0.85rem;">Acrobatic folk dance balancing on a pole, performed during festivals</p>
+          </div>
+          <div class="culture-item">
+            <div class="culture-icon">🎭🐉</div>
+            <h4>Pandav Nritya</h4>
+            <p style="font-size:0.85rem;">Mahabharata theatrical folk dance, Garhwal’s living epic tradition</p>
+          </div>
+          <div class="culture-item">
+            <div class="culture-icon">🧣🪡</div>
+            <h4>Aipan & Handicrafts</h4>
+            <p style="font-size:0.85rem;">Rangoli-style ritual designs, woollen shawls, copper crafts</p>
+          </div>
+          <div class="culture-item">
+            <div class="culture-icon">🏞️🎎</div>
+            <h4>Hill Jagar</h4>
+            <p style="font-size:0.85rem;">Shamanistic folk songs invoking local deities & heroes</p>
+          </div>
+        </div>
+        <div style="margin-top: 40px;">
+          <p><strong>✨ Festivals to witness:</strong> Kumbh Mela (Haridwar), Nanda Devi Raj Jat, Ganga Dussehra, Phool Dei, Harela, and Makar Sankranti with unique local flair.</p>
+          <p style="margin-top: 12px;">🍲 <strong>Flavours of Pahadi cuisine:</strong> Aloo Ke Gutke, Kafuli, Chainsoo, Bhang ki Chutney, Bal Mithai, and Singauri — every bite tells a story.</p>
+        </div>
+      </div>
+
+      <!-- Additional heritage / quick facts -->
+      <div style="margin: 20px 0 40px;">
+        <div style="display: flex; flex-wrap: wrap; gap: 24px; justify-content: space-between; background: #eef3ef; border-radius: 40px; padding: 36px 30px;">
+          <div style="flex:1; min-width: 180px;">
+            <h3 style="font-size: 2rem; margin-bottom: 4px;">🏺</h3>
+            <h4>Panch Kedar</h4>
+            <p style="font-size: 0.9rem;">Five Shiva temples: Kedarnath, Tungnath, Rudranath, Madhyamaheshwar, Kalpeshwar</p>
+          </div>
+          <div style="flex:1; min-width: 180px;">
+            <h3 style="font-size: 2rem; margin-bottom: 4px;">🌲</h3>
+            <h4>National Parks</h4>
+            <p style="font-size: 0.9rem;">Jim Corbett, Rajaji, Nanda Devi Biosphere — home to tigers, leopards, Himalayan monals</p>
+          </div>
+          <div style="flex:1; min-width: 180px;">
+            <h3 style="font-size: 2rem; margin-bottom: 4px;">✍️</h3>
+            <h4>Kumaoni & Garhwali</h4>
+            <p style="font-size: 0.9rem;">Distinct languages, folk literature, and regional pride celebrated worldwide.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p style="font-size: 1.6rem; margin-bottom: 8px;">🏞️ जय उत्तराखंड 🏞️</p>
+      <p>Explore the mystical beauty of Himalayas, sacred rivers, timeless temples, and vibrant Pahadi culture.</p>
+      <p style="margin: 20px 0 10px; font-size: 0.8rem;">© 2025 — Devbhoomi Uttarakhand | Eternal Land of Gods</p>
+      <p style="font-size: 0.7rem; opacity: 0.7;">Inspired by nature's grandeur and spiritual heritage. Plan a respectful journey to the hills.</p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,6 @@
+FROM nginx:latest
+LABEL maintainer="kapil dhoundiyal"
+WORKDIR /kapii
+RUN rm -rf /var/share/nginx/html/*
+COPY nginx-page.html /usr/share/nginx/html/index.html
+EXPOSE 80 
